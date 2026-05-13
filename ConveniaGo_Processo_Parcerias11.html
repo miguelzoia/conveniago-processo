@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConveniaGo — Processo de Parcerias</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple: #5B50C8;
+    --purple-light: #EEEDFE;
+    --purple-mid: #7F77DD;
+    --purple-dark: #3C3489;
+    --teal: #0F6E56;
+    --teal-light: #E1F5EE;
+    --teal-mid: #1D9E75;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --gray: #5F5E5A;
+    --gray-light: #F1EFE8;
+    --gray-mid: #B4B2A9;
+    --text: #1a1917;
+    --text-muted: #6b6a64;
+    --border: rgba(0,0,0,0.12);
+    --bg: #faf9f6;
+    --white: #ffffff;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 0;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 4rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--purple) 0%, var(--teal-mid) 50%, var(--purple-mid) 100%);
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--purple-light);
+    color: var(--purple-dark);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+  .header-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--purple); }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3rem;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+  }
+  .header h1 span { color: var(--purple); font-style: italic; }
+  .header-sub {
+    color: var(--text-muted);
+    font-size: 15px;
+    font-weight: 300;
+    max-width: 560px;
+  }
+  .header-meta {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .meta-item { display: flex; flex-direction: column; gap: 4px; }
+  .meta-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+  .meta-value { font-size: 13px; font-weight: 500; color: var(--text); }
+
+  /* LAYOUT */
+  .content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 4rem;
+  }
+
+  /* SECTION */
+  .section { margin-bottom: 4rem; }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .section-num {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--purple);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    min-width: 32px;
+  }
+  .section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--text);
+  }
+
+  /* FLOWCHART */
+  .flow-container {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    overflow-x: auto;
+  }
+
+  .flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    min-width: 680px;
+    position: relative;
+  }
+
+  .flow-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    width: 100%;
+    position: relative;
+  }
+
+  /* NODE */
+  .node {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .node-box {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 20px;
+    border-radius: 10px;
+    border: 1.5px solid;
+    min-width: 180px;
+    max-width: 220px;
+    cursor: default;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .node-box:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  .node-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    opacity: 0.65;
+  }
+  .node-title { font-size: 13px; font-weight: 500; line-height: 1.35; }
+  .node-owner {
+    font-size: 11px;
+    margin-top: 6px;
+    opacity: 0.7;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .node-owner::before { content: ''; display: inline-block; width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+
+  /* COLOR VARIANTS */
+  .node-purple .node-box { background: var(--purple-light); border-color: #AFA9EC; }
+  .node-purple .node-tag { color: var(--purple-dark); }
+  .node-purple .node-title { color: var(--purple-dark); }
+  .node-purple .node-owner { color: var(--purple); }
+  .node-purple .node-owner::before { background: var(--purple-mid); }
+
+  .node-teal .node-box { background: var(--teal-light); border-color: #5DCAA5; }
+  .node-teal .node-tag { color: var(--teal); }
+  .node-teal .node-title { color: var(--teal); }
+  .node-teal .node-owner { color: var(--teal-mid); }
+  .node-teal .node-owner::before { background: var(--teal-mid); }
+
+  .node-coral .node-box { background: var(--coral-light); border-color: #F0997B; }
+  .node-coral .node-tag { color: #711B0C; }
+  .node-coral .node-title { color: #711B0C; }
+  .node-coral .node-owner { color: var(--coral); }
+  .node-coral .node-owner::before { background: var(--coral); }
+
+  .node-amber .node-box { background: var(--amber-light); border-color: #EF9F27; }
+  .node-amber .node-tag { color: #412402; }
+  .node-amber .node-title { color: #412402; }
+  .node-amber .node-owner { color: var(--amber); }
+  .node-amber .node-owner::before { background: var(--amber); }
+
+  .node-gray .node-box { background: var(--gray-light); border-color: var(--gray-mid); }
+  .node-gray .node-tag { color: var(--gray); }
+  .node-gray .node-title { color: #2C2C2A; }
+  .node-gray .node-owner { color: var(--gray); }
+  .node-gray .node-owner::before { background: var(--gray-mid); }
+
+  /* DECISION diamond */
+  .decision-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .decision-diamond {
+    width: 140px;
+    height: 70px;
+    background: #FAEEDA;
+    border: 1.5px solid #EF9F27;
+    transform: rotate(0deg);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    position: relative;
+  }
+  .decision-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #412402;
+    text-align: center;
+    line-height: 1.2;
+    padding: 0 20px;
+    position: absolute;
+    pointer-events: none;
+  }
+
+  /* ARROWS */
+  .arrow-down {
+    width: 2px;
+    height: 36px;
+    background: var(--gray-mid);
+    margin: 0 auto;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .arrow-down::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 7px solid var(--gray-mid);
+  }
+
+  .arrow-branch {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 0;
+    width: 100%;
+    position: relative;
+  }
+
+  .branch-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .branch-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 10px;
+  }
+  .branch-label.yes { background: var(--teal-light); color: var(--teal); }
+  .branch-label.no { background: var(--amber-light); color: var(--amber); }
+
+  .branch-connector {
+    width: 2px;
+    height: 24px;
+    background: var(--gray-mid);
+    margin: 0 auto;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .branch-connector::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 7px solid var(--gray-mid);
+  }
+
+  /* horizontal line connecting branches */
+  .branch-hline {
+    position: absolute;
+    height: 2px;
+    background: var(--gray-mid);
+    top: 0;
+  }
+
+  /* PILL / STATUS */
+  .status-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .pill-purple { background: var(--purple-light); color: var(--purple-dark); }
+  .pill-teal   { background: var(--teal-light); color: var(--teal); }
+  .pill-coral  { background: var(--coral-light); color: #711B0C; }
+  .pill-amber  { background: var(--amber-light); color: #412402; }
+  .pill-gray   { background: var(--gray-light); color: var(--gray); }
+
+  /* PROCESS CARDS */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .step-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .step-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    border-radius: 4px 0 0 4px;
+  }
+  .step-card.s-purple::before { background: var(--purple); }
+  .step-card.s-teal::before   { background: var(--teal-mid); }
+  .step-card.s-coral::before  { background: var(--coral); }
+  .step-card.s-amber::before  { background: var(--amber); }
+  .step-card.s-gray::before   { background: var(--gray-mid); }
+
+  .step-card-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1rem; }
+  .step-id {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    min-width: 32px;
+    padding-top: 2px;
+  }
+  .step-card h3 { font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.35; flex: 1; }
+  .step-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; padding-left: 44px; }
+
+  .step-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    padding-left: 44px;
+  }
+  .step-owner-tag {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .step-owner-tag .ava {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+  .ava-purple { background: var(--purple); }
+  .ava-teal   { background: var(--teal-mid); }
+
+  .step-tool {
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--gray-light);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* AUTOMATIONS CALLOUT */
+  .callout {
+    background: var(--teal-light);
+    border: 1px solid #5DCAA5;
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    gap: 1rem;
+  }
+  .callout-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .callout h4 { font-size: 14px; font-weight: 500; color: var(--teal); margin-bottom: 0.5rem; }
+  .callout ul { list-style: none; padding: 0; }
+  .callout ul li {
+    font-size: 13px;
+    color: var(--teal);
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+  .callout ul li::before { content: '→'; position: absolute; left: 0; opacity: 0.6; }
+
+  /* RESPONSIBLE TABLE */
+  .resp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .resp-table th {
+    background: var(--gray-light);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-muted);
+    padding: 10px 16px;
+    text-align: left;
+  }
+  .resp-table td {
+    padding: 10px 16px;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+  }
+  .resp-table tr:hover td { background: var(--bg); }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 4rem;
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    background: var(--white);
+  }
+  .footer strong { color: var(--purple); }
+
+  @media print {
+    body { background: white; }
+    .header { break-after: avoid; }
+    .step-card { break-inside: avoid; }
+    .flow-container { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge"><span class="dot"></span> Documento de Processo</div>
+  <h1><span>ConveniaGo</span> — Parcerias</h1>
+  <p class="header-sub">Mapeamento e documentação do processo comercial e de gestão de parceiros, implementado no HubSpot.</p>
+  <div class="header-meta">
+    <div class="meta-item"><span class="meta-label">Área</span><span class="meta-value">ConveniaGo</span></div>
+    <div class="meta-item"><span class="meta-label">Responsáveis</span><span class="meta-value">SDR Parceiros · AM Parceiros</span></div>
+    <div class="meta-item"><span class="meta-label">Ferramenta</span><span class="meta-value">HubSpot CRM</span></div>
+    <div class="meta-item"><span class="meta-label">Versão</span><span class="meta-value">1.0 — Mai/2026</span></div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content">
+
+  <!-- SECTION 1: FLUXOGRAMA -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Fluxograma do Processo</h2>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div> SDR Parceiros</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--teal-mid)"></div> AM Parceiros</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div> Decisão / Condicional</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--gray-mid)"></div> Automação HubSpot</div>
+    </div>
+
+    <div class="flow-container">
+      <div class="flow">
+
+        <!-- E01 -->
+        <div class="node node-gray">
+          <div class="node-box">
+            <span class="node-tag">E01 · Entrada</span>
+            <span class="node-title">Criação do Negócio de Parceiro</span>
+            <span class="node-owner">Automação HubSpot</span>
+          </div>
+        </div>
+        <div class="arrow-down"></div>
+
+        <!-- E02 -->
+        <div class="node node-purple">
+          <div class="node-box">
+            <span class="node-tag">E02 · Qualificação</span>
+            <span class="node-title">Qualificação do Parceiro</span>
+            <span class="node-owner">SDR Parceiros</span>
+          </div>
+        </div>
+        <div class="arrow-down"></div>
+
+        <!-- E03 Decision -->
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--amber);margin-bottom:10px;">E03 · Identificação de tipo</div>
+          <div style="width:160px;height:80px;position:relative;display:flex;align-items:center;justify-content:center;">
+            <svg width="160" height="80" style="position:absolute;top:0;left:0;">
+              <polygon points="80,2 158,40 80,78 2,40" fill="#FAEEDA" stroke="#EF9F27" stroke-width="1.5"/>
+            </svg>
+            <span style="font-size:11px;font-weight:600;color:#412402;text-align:center;position:relative;z-index:1;padding:0 22px;line-height:1.3;">Tipo de Parceiro?</span>
+          </div>
+        </div>
+
+        <!-- Branches -->
+        <div style="width:100%;position:relative;margin-top:0;">
+          <!-- horizontal line -->
+          <div style="height:2px;background:var(--gray-mid);width:280px;position:absolute;top:0;left:50%;transform:translateX(-50%);"></div>
+          <div style="display:flex;justify-content:center;gap:200px;padding-top:0;">
+
+            <!-- Branch Master -->
+            <div class="branch-col">
+              <div style="width:2px;height:32px;background:var(--gray-mid);margin:0 auto;position:relative;">
+                <div style="position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid var(--gray-mid);"></div>
+              </div>
+              <div style="margin-bottom:10px;text-align:center;">
+                <span class="status-pill pill-purple">Master</span>
+              </div>
+              <div class="node node-purple">
+                <div class="node-box" style="min-width:200px;max-width:240px;">
+                  <span class="node-tag">E03.1</span>
+                  <span class="node-title">Clona negócio → pipeline Vendas</span>
+                  <span class="node-owner">SDR Parceiros</span>
+                </div>
+              </div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:8px;text-align:center;max-width:200px;line-height:1.4;">Negócio em <strong>Parceiros</strong> + negócio clonado em <strong>Vendas</strong></div>
+            </div>
+
+            <!-- Branch Indicações -->
+            <div class="branch-col">
+              <div style="width:2px;height:32px;background:var(--gray-mid);margin:0 auto;position:relative;">
+                <div style="position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid var(--gray-mid);"></div>
+              </div>
+              <div style="margin-bottom:10px;text-align:center;">
+                <span class="status-pill pill-teal">Indicações</span>
+              </div>
+              <div class="node node-teal">
+                <div class="node-box" style="min-width:200px;max-width:240px;">
+                  <span class="node-tag">E03.2</span>
+                  <span class="node-title">Segue com card do Parceiro</span>
+                  <span class="node-owner">SDR Parceiros</span>
+                </div>
+              </div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:8px;text-align:center;max-width:200px;line-height:1.4;">Apenas negócio no pipeline de <strong>Parceiros</strong></div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="arrow-down" style="margin-top:16px;"></div>
+
+        <!-- E04 -->
+        <div class="node node-teal">
+          <div class="node-box">
+            <span class="node-tag">E04 · Negociação</span>
+            <span class="node-title">Envio de proposta e negociação</span>
+            <span class="node-owner">AM Parceiros</span>
+          </div>
+        </div>
+        <div class="arrow-down"></div>
+
+        <!-- Decision ganho/perdido -->
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div style="width:160px;height:80px;position:relative;display:flex;align-items:center;justify-content:center;">
+            <svg width="160" height="80" style="position:absolute;top:0;left:0;">
+              <polygon points="80,2 158,40 80,78 2,40" fill="#FAEEDA" stroke="#EF9F27" stroke-width="1.5"/>
+            </svg>
+            <span style="font-size:11px;font-weight:600;color:#412402;text-align:center;position:relative;z-index:1;padding:0 22px;line-height:1.3;">Resultado?</span>
+          </div>
+        </div>
+
+        <!-- branches ganho/perdido -->
+        <div style="width:100%;position:relative;margin-top:0;">
+          <div style="height:2px;background:var(--gray-mid);width:260px;position:absolute;top:0;left:50%;transform:translateX(-50%);"></div>
+          <div style="display:flex;justify-content:center;gap:180px;padding-top:0;">
+
+            <!-- Ganho -->
+            <div class="branch-col">
+              <div style="width:2px;height:32px;background:var(--gray-mid);margin:0 auto;position:relative;">
+                <div style="position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid var(--gray-mid);"></div>
+              </div>
+              <div style="margin-bottom:10px;text-align:center;">
+                <span class="status-pill pill-teal">Ganho ✓</span>
+              </div>
+              <div class="node node-teal">
+                <div class="node-box" style="min-width:200px;max-width:240px;">
+                  <span class="node-tag">E05 · Fechamento</span>
+                  <span class="node-title">Parceiro fechado — mover para etapa "Parceiro"</span>
+                  <span class="node-owner">AM Parceiros</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Perdido -->
+            <div class="branch-col">
+              <div style="width:2px;height:32px;background:var(--gray-mid);margin:0 auto;position:relative;">
+                <div style="position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid var(--gray-mid);"></div>
+              </div>
+              <div style="margin-bottom:10px;text-align:center;">
+                <span class="status-pill pill-coral">Perdido ✗</span>
+              </div>
+              <div class="node node-coral">
+                <div class="node-box" style="min-width:200px;max-width:240px;">
+                  <span class="node-tag">Descarte</span>
+                  <span class="node-title">Negócio encerrado no CRM</span>
+                  <span class="node-owner">AM Parceiros</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="arrow-down" style="margin-top:16px;"></div>
+
+        <!-- E06 -->
+        <div class="node node-gray">
+          <div class="node-box">
+            <span class="node-tag">E06 · Automação</span>
+            <span class="node-title">Cria objeto "Parceiro" no ConveniaGo</span>
+            <span class="node-owner">Automação HubSpot</span>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);margin:-4px 0 0;text-align:center;max-width:260px;">Inicia como <strong>Parceiro Inativo</strong> · associa negócios, empresa e contatos</div>
+        <div class="arrow-down" style="margin-top:12px;"></div>
+
+        <!-- E07 -->
+        <div class="node node-teal">
+          <div class="node-box">
+            <span class="node-tag">E07 · Ativação</span>
+            <span class="node-title">Parceiro Inativo → Ativo</span>
+            <span class="node-owner">AM Parceiros</span>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);margin:-4px 0 0;text-align:center;">Ativado na primeira indicação realizada</div>
+        <div class="arrow-down" style="margin-top:12px;"></div>
+
+        <!-- E08 -->
+        <div class="node node-teal">
+          <div class="node-box">
+            <span class="node-tag">E08 · Indicações</span>
+            <span class="node-title">Objeto Parceiro → Visão Geral → Indicação → Criar Negócio</span>
+            <span class="node-owner">AM Parceiros</span>
+          </div>
+        </div>
+        <div class="arrow-down" style="margin-top:12px;"></div>
+
+        <!-- E09 -->
+        <div class="node node-amber">
+          <div class="node-box">
+            <span class="node-tag">E09 · Expansão</span>
+            <span class="node-title">Expansão no pipeline CGO Expansão</span>
+            <span class="node-owner">AM Parceiros</span>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);margin:-4px 0 0;text-align:center;max-width:300px;">Solicitação chega na etapa "Nova Expansão", apartado do pipeline geral</div>
+
+        <!-- END -->
+        <div class="arrow-down"></div>
+        <div style="background:var(--gray-light);border:1.5px solid var(--gray-mid);border-radius:100px;padding:8px 24px;font-size:12px;font-weight:500;color:var(--gray);">Processo contínuo de gestão de parceiros</div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: DESCRIÇÃO DETALHADA -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Descrição Detalhada das Etapas</h2>
+    </div>
+
+    <div class="steps-grid">
+
+      <div class="step-card s-purple">
+        <div class="step-card-header">
+          <span class="step-id">E01</span>
+          <h3>Criação do Negócio de Parceiro</h3>
+        </div>
+        <p>O lead preenche um formulário no site ou landing page, o que gera automaticamente um negócio no pipeline <strong>CGO Comercial</strong> dentro do HubSpot.</p>
+        <div class="step-footer">
+          <div class="step-owner-tag"><div class="ava ava-purple">SDR</div> SDR Parceiros</div>
+          <span class="step-tool">HubSpot</span>
+        </div>
+      </div>
+
+      <div class="step-card s-purple">
+        <div class="step-card-header">
+          <span class="step-id">E02</span>
+          <h3>Qualificação do Parceiro</h3>
+        </div>
+        <p>O SDR Parceiros qualifica o lead recebido e o classifica como <strong>MQL/SAL</strong> para envio ao AM Parceiros, ou como descartado caso não atenda aos critérios.</p>
+        <div class="step-footer">
+          <div class="step-owner-tag"><div class="ava ava-purple">SDR</div> SDR Parceiros</div>
+          <span class="step-tool">HubSpot</span>
+        </div>
+      </div>
+
+      <div class="step-card s-amber" style="grid-column:1/-1;">
+        <div class="step-card-header">
+          <span class="step-id">E03</span>
+          <h3>Identificação do tipo de parceiro — Condicional</h3>
+        </div>
+        <p style="padding-left:44px;">O SDR identifica se o parceiro é do tipo <strong>Master</strong> ou <strong>Indicações</strong>, o que define o caminho seguinte:</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;padding-left:44px;">
+          <div style="background:var(--purple-light);border-radius:8px;padding:1rem;">
+            <div style="font-size:11px;font-weight:600;color:var(--purple-dark);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">Master (E03.1)</div>
+            <p style="font-size:12px;color:var(--purple-dark);line-height:1.5;padding:0;">A SDR Parceiros realiza a ação de <strong>"Clonar"</strong> diretamente no negócio dentro do HubSpot. Isso cria um segundo negócio no pipeline de <em>Vendas</em>, mantendo o original no pipeline de <em>Parceiros</em>.</p>
+          </div>
+          <div style="background:var(--teal-light);border-radius:8px;padding:1rem;">
+            <div style="font-size:11px;font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">Indicações (E03.2)</div>
+            <p style="font-size:12px;color:var(--teal);line-height:1.5;padding:0;">Segue apenas com o card do parceiro no pipeline de <em>Parceiros</em>, sem clonagem para Vendas.</p>
+          </div>
+        </div>
+        <div style="background:var(--amber-light);border:1px solid #EF9F27;border-radius:8px;padding:1rem;margin-top:1rem;padding-left:44px;">
+          <div style="font-size:11px;font-weight:600;color:#412402;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:5px;">⚠ Observação — Retorno para Inativo</div>
+          <p style="font-size:12px;color:#412402;line-height:1.5;padding:0;">O objeto "Parceiro" do tipo <strong>Indicação</strong> será movido automaticamente da etapa <em>Ativo</em> de volta para <em>Inativo</em> caso esteja <strong>sem indicar (negócio comercial) por mais de 6 meses consecutivos</strong>.</p>
+        </div>
+        <div class="step-footer">
+          <div class="step-owner-tag"><div class="ava ava-purple">SDR</div> SDR Parceiros</div>
+          <span class="step-tool">HubSpot</span>
+        </div>
+      </div>
+
+      <div class="step-card s-teal">
+        <div class="step-card-header">
+          <span class="step-id">E04</span>
+          <h3>Envio de proposta e negociação</h3>
+        </div>
+        <p>A AM Parceiros (Karol Tessaro) elabora a proposta comercial e conduz a negociação com o parceiro. Atualiza os negócios nos pipelines de Parceiros e de Vendas (caso Master).</p>
+        <div class="step-footer">
+          <div class="step-owner-tag"><div class="ava ava-teal">AM</div> AM Parceiros</div>
+          <span class="step-tool">HubSpot</span>
+        </div>
+      </div>
+
+      <div class="step-card s-teal">
+        <div class="step-card-header">
+          <span class="step-id">E05</span>
+          <h3>Parceiro fechado (ganho)</h3>
+        </div>
+        <p>Ao fechar, o negócio é movido para a etapa <strong>"Parceiro"</strong> no pipeline CGO Comercial. Se Master, o negócio em <em>Vendas</em> vai até a etapa <em>Commit</em> para o processo de checkout.</p>
+        <div class="step-footer">
+          <div class="step-owner-tag"><div class="ava ava-teal">AM</div> AM Parceiros</div>
+          <span class="step-tool">HubSpot</span>
+        </div>
+      </div>
+
+      <div class="step-card s-gray">
+        <div class="step-card-header">
+          <span class="step-id">E06</span>
+          <h3>Criação do objeto "Parceiro" no ConveniaGo</h3>
+        </div>
+        <p>Uma <strong>automação</strong> cria o novo objeto de Parceiro na área ConveniaGo do HubSpot, iniciando na etapa <em>Parceiros Inativos</em>. Ele é associado automaticamente a: negócio de parceiro, negócio comercial (se houver), empresa (parceiro e clientes) e contatos.</p>
+        <div class="step-footer">
+          <div class="step-owner-tag"><div class="ava" style="background:var(--gray-mid)">⚙</div> Automação</div>
+          <span class="step-tool">HubSpot</span>
+        </div>
+      </div>
+
+      <div class="step-card s-teal">
+        <div class="step-card-header">
+          <span class="step-id">E07</span>
+          <h3>Parceiro de Inativo para Ativo</h3>
+        </div>
+        <p>O parceiro é movido de <em>Inativo</em> para <em>Ativo</em> assim que realiza sua <strong>primeira indicação</strong> dentro da plataforma.</p>
+        <div class="step-footer">
+          <div class="step-owner-tag"><div class="ava ava-teal">AM</div> AM Parceiros</div>
+          <span class="step-tool">HubSpot</span>
+        </div>
+      </div>
+
+      <div class="step-card s-teal">
+        <div class="step-card-header">
+          <span class="step-id">E08</span>
+          <h3>Criação de novas indicações</h3>
+        </div>
+        <p>Para criar indicações, acesse o <strong>objeto Parceiro</strong> e, na tela central do Parceiro, siga o caminho:</p>
+        <div style="margin:10px 0 0 44px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span style="background:var(--teal-light);color:var(--teal);font-size:12px;font-weight:600;padding:4px 12px;border-radius:6px;">Visão Geral</span>
+          <span style="color:var(--text-muted);font-size:13px;">→</span>
+          <span style="background:var(--teal-light);color:var(--teal);font-size:12px;font-weight:600;padding:4px 12px;border-radius:6px;">Indicação</span>
+          <span style="color:var(--text-muted);font-size:13px;">→</span>
+          <span style="background:var(--teal-light);color:var(--teal);font-size:12px;font-weight:600;padding:4px 12px;border-radius:6px;">Criar Negócio</span>
+        </div>
+        <p style="margin-top:8px;">O processo que antes utilizava formulário externo agora é feito diretamente pelo HubSpot.</p>
+        <div class="step-footer">
+          <div class="step-owner-tag"><div class="ava ava-teal">AM</div> AM Parceiros</div>
+          <span class="step-tool">HubSpot</span>
+        </div>
+      </div>
+
+      <div class="step-card s-amber">
+        <div class="step-card-header">
+          <span class="step-id">E09</span>
+          <h3>Expansão</h3>
+        </div>
+        <p>Quando um cliente ou parceiro solicita uma expansão na plataforma, um card chega automaticamente na etapa <strong>"Nova Expansão"</strong> no pipeline <em>CGO Expansão</em> — separado do pipeline geral de expansão da Convenia.</p>
+        <div class="step-footer">
+          <div class="step-owner-tag"><div class="ava ava-teal">AM</div> AM Parceiros</div>
+          <span class="step-tool">HubSpot</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 3: AUTOMAÇÕES -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Automações HubSpot Implementadas</h2>
+    </div>
+
+    <div class="callout">
+      <div class="callout-icon">⚡</div>
+      <div>
+        <h4>Processos que antes eram manuais e agora são automatizados</h4>
+        <ul>
+          <li>A clonagem do negócio de Parceiro Master para o pipeline de Vendas agora é feita pela própria Rebeca diretamente no HubSpot, com total autonomia — sem necessidade de solicitar a Adriana</li>
+          <li>Criação do objeto "Parceiro" na área ConveniaGo após fechamento, com associação automática a negócios, empresa e contatos</li>
+          <li>Criação de indicações via HubSpot (antes: por formulário externo)</li>
+          <li>Recebimento de expansões em pipeline próprio CGO Expansão (antes: misturado com o pipeline geral)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: RESPONSÁVEIS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>Responsabilidades por Etapa</h2>
+    </div>
+
+    <table class="resp-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Etapa</th>
+          <th>Responsável</th>
+          <th>Saída esperada</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="status-pill pill-purple">E01</span></td>
+          <td>Criação do Negócio de Parceiro</td>
+          <td>Automação HubSpot</td>
+          <td>Lead criado no CRM via formulário do site / landing page</td>
+        </tr>
+        <tr>
+          <td><span class="status-pill pill-purple">E02</span></td>
+          <td>Qualificação do Parceiro</td>
+          <td>SDR Parceiros</td>
+          <td>Lead classificado como MQL/SAL ou descartado</td>
+        </tr>
+        <tr>
+          <td><span class="status-pill pill-amber">E03</span></td>
+          <td>Identificação do tipo de Parceiro</td>
+          <td>SDR Parceiros</td>
+          <td>Saída para condicional Master ou Indicações</td>
+        </tr>
+        <tr>
+          <td><span class="status-pill pill-purple">E03.1</span></td>
+          <td>Parceiro Master — clonagem</td>
+          <td>SDR Parceiros</td>
+          <td>Negócio em Parceiros + negócio em Vendas</td>
+        </tr>
+        <tr>
+          <td><span class="status-pill pill-teal">E03.2</span></td>
+          <td>Parceiro Indicações</td>
+          <td>SDR Parceiros</td>
+          <td>Apenas negócio no pipeline de Parceiros</td>
+        </tr>
+        <tr>
+          <td><span class="status-pill pill-teal">E04</span></td>
+          <td>Proposta e negociação</td>
+          <td>AM Parceiros</td>
+          <td>Negócio ganho ou perdido</td>
+        </tr>
+        <tr>
+          <td><span class="status-pill pill-teal">E05</span></td>
+          <td>Parceiro fechado (ganho)</td>
+          <td>AM Parceiros</td>
+          <td>Negócio na etapa Parceiro · dispara automação E06</td>
+        </tr>
+        <tr>
+          <td><span class="status-pill pill-gray">E06</span></td>
+          <td>Criação do objeto Parceiro no ConveniaGo</td>
+          <td>Automação HubSpot</td>
+          <td>Parceiro criado em status Inativo com associações</td>
+        </tr>
+        <tr>
+          <td><span class="status-pill pill-teal">E07</span></td>
+          <td>Parceiro Inativo → Ativo</td>
+          <td>AM Parceiros</td>
+          <td>Parceiro fez primeira indicação</td>
+        </tr>
+        <tr>
+          <td><span class="status-pill pill-teal">E08</span></td>
+          <td>Criar novas indicações</td>
+          <td>AM Parceiros</td>
+          <td>Indicações feitas ao longo do tempo</td>
+        </tr>
+        <tr>
+          <td><span class="status-pill pill-amber">E09</span></td>
+          <td>Expansão</td>
+          <td>AM Parceiros</td>
+          <td>Card em "Nova Expansão" no pipeline CGO Expansão</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<div class="footer">
+  <span>Documento gerado para a área <strong>ConveniaGo</strong> — Convenia</span>
+  <span>Versão 1.0 · Maio 2026</span>
+</div>
+
+</body>
+</html>
